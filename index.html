@@ -1,0 +1,1008 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+   
+    <title>MenuOaxaca | Restaurantes, comida típica y menús de Oaxaca</title>
+    <meta name="description" content="Explora restaurantes de Oaxaca, descubre platillos tradicionales, consulta menús y precios, y encuentra sabores como tlayudas, moles, memelas y mezcal.">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    <link rel="canonical" href="https://menuoaxaca.com/">
+    <meta name="theme-color" content="#000000">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:url" content="https://menuoaxaca.com/">
+    <meta property="og:title" content="MenuOaxaca | Restaurantes, comida típica y menús de Oaxaca">
+    <meta property="og:description" content="Descubre restaurantes, platillos oaxaqueños, menús y precios. Explora la gastronomía de Oaxaca en un solo lugar.">
+    <meta property="og:image" content="https://i.postimg.cc/2y7Z93Qm/Untitled(1).jpg">
+    <meta property="og:image:width" content="1242">
+    <meta property="og:image:height" content="828">
+    <meta property="og:site_name" content="MenuOaxaca">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MenuOaxaca | Restaurantes y comida típica de Oaxaca">
+    <meta name="twitter:description" content="Explora restaurantes, platillos, menús y precios de Oaxaca.">
+    <meta name="twitter:image" content="https://i.postimg.cc/2y7Z93Qm/Untitled(1).jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://menuoaxaca.com/#organization",
+          "name": "MenuOaxaca",
+          "url": "https://menuoaxaca.com/",
+          "description": "Directorio digital para descubrir restaurantes y gastronomía de Oaxaca."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://menuoaxaca.com/#website",
+          "url": "https://menuoaxaca.com/",
+          "name": "MenuOaxaca",
+          "inLanguage": "es-MX",
+          "publisher": { "@id": "https://menuoaxaca.com/#organization" }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://menuoaxaca.com/#webpage",
+          "url": "https://menuoaxaca.com/",
+          "name": "Restaurantes, comida típica y menús de Oaxaca | MenuOaxaca",
+          "description": "Explora restaurantes de Oaxaca, descubre platillos tradicionales y consulta menús y precios.",
+          "inLanguage": "es-MX",
+          "isPartOf": { "@id": "https://menuoaxaca.com/#website" },
+          "about": { "@id": "https://menuoaxaca.com/#organization" }
+        }
+      ]
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+.category-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.category-icon {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji",
+               "Noto Color Emoji", sans-serif;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-block;
+}
+        /* Estilo base del botón del restaurante */
+.res-link { 
+    display: inline-flex; 
+    color: var(--oax-pink); 
+    font-family: 'Syncopate'; 
+    font-size: 0.55rem; 
+    padding: 8px 12px; 
+    border-radius: 8px; 
+    margin-bottom: 10px; 
+    border: 1px solid var(--border); 
+    text-decoration: none;
+    transition: all 0.3s ease; /* Esto hace que el efecto sea suave */
+    cursor: pointer;
+}
+
+/* EFECTO HOVER: Lo que pasa cuando pasas el mouse */
+.res-link:hover {
+    background: var(--oax-pink); /* Se llena de rosa */
+    color: #ffffff;             /* Letras blancas */
+    border-color: #ffffff;      /* Borde blanco */
+    box-shadow: 0 0 15px var(--oax-pink); /* Brillo neón */
+    transform: scale(1.05);     /* Crece un poquito */
+}
+       /* Esto asegura que el nombre del producto cambie de blanco a negro */
+.card-body div {
+    color: var(--text); 
+    transition: color 0.3s ease;
+}
+
+/* Y definimos el color blanco por defecto para el Modo Noche */
+:root {
+    --oax-pink: #ff0080; 
+    --bg: #000000;       
+    --card: #0a0a0a;
+    --text: #ffffff;
+    --muted: #a7a7a7;
+    --surface: #050505;
+    --input-bg: #111111;
+    --border: rgba(255, 0, 128, 0.2);
+    --blur: blur(25px);
+}
+
+.card-body, .card-body div { color: var(--text); transition: color .3s ease; }
+/* Etiqueta promocional (solo usar si existe criterio real de ranking) */
+.badge-top {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--oax-pink);
+    color: #fff;
+    font-family: 'Syncopate', sans-serif;
+    font-size: 0.5rem;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 50px;
+    z-index: 10;
+    box-shadow: 0 0 15px var(--oax-pink);
+    letter-spacing: 1px;
+    animation: pulse-top 2s infinite;
+}
+
+@keyframes pulse-top {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+body.day-mode {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --text: #171717;
+    --muted: #626262;
+    --surface: #ffffff;
+    --input-bg: #f1f1f4;
+    --border: rgba(255, 0, 128, 0.18);
+    --nav-bg: rgba(255,255,255,0.94);
+}
+
+/* Ajuste automático para machetes en modo día */
+body.day-mode .machete {
+    background: #ffffff;
+    color: var(--oax-pink);
+    border: 1px solid var(--border);
+}
+
+/* Ajuste para el panel del carrito */
+body.day-mode #cart-panel {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* El botón circular */
+.theme-toggle {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--oax-pink);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+        /* Iconografía uniforme */
+        .ui-icon { display:inline-flex; align-items:center; justify-content:center; line-height:1; }
+        .theme-toggle .ui-icon { font-size:1.15rem; }
+        .cart-trigger .ui-icon { font-size:1rem; }
+        .machete .ui-icon { font-size:1.55rem; }
+        .search-trigger-icon { font-size:1.35rem; }
+        .res-link .ui-icon { margin-right:7px; font-size:.75rem; }
+        .add-special-icon { font-size:1.35rem; }
+
+        /* --- RESET & GLOBAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        ::-webkit-scrollbar { display: none !important; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; overflow-x: hidden; padding-top: 150px; padding-bottom: 120px; }
+
+        /* --- LOGO ANIMATION --- */
+        .logo {
+            font-family: 'Syncopate', sans-serif; font-size: 1.1rem; letter-spacing: 3px; font-weight: 700;
+            cursor: pointer; color: var(--oax-pink);
+            animation: pink-flow 4s infinite alternate ease-in-out;
+            text-shadow: 0 0 10px rgba(255, 0, 128, 0.3);
+        }
+        @keyframes pink-flow {
+            0% { color: #ff0080; text-shadow: 0 0 5px #ff0080; }
+            50% { color: #ffffff; text-shadow: 0 0 15px #ff0080; }
+            100% { color: #ff0080; text-shadow: 0 0 5px #ff0080; }
+        }
+
+        /* --- HEADER & NAV --- */
+        header { position: fixed; top: 0; width: 100%; height: 80px; 
+    background: var(--nav-bg, rgba(0,0,0,0.9)); /* <--- USA LA VARIABLE */
+    backdrop-filter: var(--blur); 
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 0 6%; z-index: 10000; 
+    border-bottom: 1px solid var(--border); }
+        .cart-trigger { background: var(--oax-pink); color: #000; padding: 12px 20px; border-radius: 40px; font-weight: 900; font-size: 0.7rem; cursor: pointer; transition: 0.3s; border: none; display: flex; align-items: center; gap: 8px; }
+        .cart-trigger:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--oax-pink); }
+
+        .cat-nav { 
+    position: fixed; top: 80px; width: 100%; height: 70px; 
+    background: var(--nav-bg, rgba(0,0,0,0.95)); /* <--- USA LA VARIABLE */
+    z-index: 9999; border-bottom: 1px solid var(--border); 
+    display: flex; align-items: center; 
+}
+        .cat-scroll { display: flex; overflow-x: auto; padding: 0 6%; gap: 15px; width: 100%; scrollbar-width: none; }
+        .cat-pill { flex: 0 0 auto; padding: 10px 22px; border-radius: 50px; background: transparent; border: 1px solid var(--border); color: #666; font-weight: 600; font-size: 0.8rem; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; gap: 9px; white-space: nowrap; }
+        .cat-pill .cat-icon { font-size: 1rem; line-height: 1; color: var(--oax-pink); }
+        .cat-pill.active { background: var(--oax-pink); color: #000; border-color: var(--oax-pink); }
+        .cat-pill.active .cat-icon { color: #000; }
+        .cat-pill:focus-visible { outline: 2px solid var(--oax-pink); outline-offset: 3px; }
+
+        /* --- GRID & CARDS --- */
+        .main-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; padding: 0 6%; }
+        .card { background: var(--card); border-radius: 30px; overflow: hidden; border: 1px solid var(--border); transition: 0.5s; position: relative; }
+        /* Entrada tipo slider al mostrar o filtrar productos */
+        @keyframes menu-slider-in {
+            from { opacity: 0; transform: translateX(34px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .card { animation: menu-slider-in .48s cubic-bezier(.2,.75,.25,1) both; }
+        /* La etiqueta del restaurante se desliza al cambiar de opción */
+        @keyframes restaurant-slide-in {
+            0% { opacity: 0; transform: translateX(24px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        .res-link.restaurant-sliding { animation: restaurant-slide-in .42s ease both; }
+        @media (prefers-reduced-motion: reduce) {
+            .card, .res-link.restaurant-sliding { animation: none !important; }
+        }
+        .card:hover { transform: translateY(-6px); border-color: var(--oax-pink); }
+        .card:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid var(--oax-pink); outline-offset:3px; }
+        .card-body .product-name { color:var(--text) !important; }
+        .card-img { background:var(--surface); }
+        .empty-state { grid-column:1/-1; text-align:center; padding:48px 20px; color:var(--muted); }
+        @media(max-width:600px) { body { padding-top:140px; padding-bottom:100px; } .main-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); gap:16px; padding:0 4%; } header { padding:0 4%; } .cat-scroll { padding:0 4%; gap:9px; } .cat-pill { padding:9px 14px; } .floating-nav { left:12px; bottom:16px; gap:8px; } .machete { width:52px; height:56px; } #cart-panel > div:last-child { padding:18px !important; } }
+        @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+        .img-wrap { width: 100%; height: 220px; overflow: hidden; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; transition: 1s; filter: grayscale(1) brightness(0.6); }
+        .card:hover .card-img { filter: grayscale(0) brightness(1); transform: scale(1.05); }
+        .card-body { padding: 20px; }
+        .res-link { display: inline-flex; color: var(--oax-pink); font-family: 'Syncopate'; font-size: 0.55rem; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border); text-decoration: none; }
+        .btn-add { background: transparent; color: var(--oax-pink); border: 1px solid var(--oax-pink); padding: 12px; border-radius: 12px; font-weight: 900; cursor: pointer; transition: 0.3s; width: 100%; }
+        .btn-add:hover { background: var(--oax-pink); color: #000; box-shadow: 0 0 15px var(--oax-pink); }
+
+
+        /* --- FICHA DEL PLATILLO Y SLIDER MANUAL DE RESTAURANTES --- */
+        .product-detail-modal { width:100%; max-width:760px; max-height:90vh; overflow-y:auto; position:relative; background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:28px; padding:22px; box-shadow:0 20px 70px rgba(0,0,0,.55); animation:detail-pop .28s ease both; }
+        @keyframes detail-pop { from { opacity:0; transform:translateY(18px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+        .detail-close { position:absolute; top:12px; right:16px; z-index:2; width:40px; height:40px; border:1px solid var(--border); border-radius:50%; background:rgba(0,0,0,.72); color:#fff; font-size:1.8rem; cursor:pointer; }
+        .detail-hero { width:100%; height:260px; object-fit:cover; border-radius:20px; display:block; }
+        .detail-kicker { color:var(--oax-pink); font:700 .58rem 'Syncopate'; letter-spacing:1px; margin:18px 0 8px; }
+        /* La categoría usa una fuente compatible con emojis; evita que Syncopate los oculte. */
+        .detail-kicker.category-heading {
+            display:flex;
+            align-items:center;
+            gap:8px;
+            font-family:'Outfit', sans-serif;
+            font-size:.75rem;
+            font-weight:800;
+            letter-spacing:1px;
+        }
+        .detail-kicker.category-heading .category-icon {
+            font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+            font-size:1.25rem;
+            line-height:1;
+            flex:0 0 auto;
+        }
+        .detail-description { color:var(--text); opacity:.82; line-height:1.6; margin:12px 0 18px; }
+        .restaurant-slider { display:grid; grid-template-columns:42px minmax(0,1fr) 42px; gap:10px; align-items:center; margin:16px 0; }
+        .restaurant-slide-card { border:1px solid var(--border); border-radius:18px; padding:18px; min-height:125px; background:rgba(255,0,128,.045); text-align:center; }
+        .restaurant-slide-card a { color:var(--oax-pink); text-decoration:none; font-weight:900; }
+        .slider-arrow { height:42px; width:42px; border:1px solid var(--oax-pink); border-radius:50%; background:transparent; color:var(--oax-pink); font-size:1.4rem; cursor:pointer; }
+        .slider-dots { display:flex; justify-content:center; gap:6px; margin:10px 0 18px; }
+        .slider-dot { width:7px; height:7px; border-radius:20px; border:0; background:#777; padding:0; cursor:pointer; }
+        .slider-dot.active { width:22px; background:var(--oax-pink); }
+        .detail-add { width:100%; padding:15px; border:0; border-radius:14px; background:var(--oax-pink); color:#000; font-weight:900; cursor:pointer; }
+        @media(max-width:600px) { .product-detail-modal { padding:15px; border-radius:22px; } .detail-hero { height:205px; } }
+
+        /* --- OVERLAY & MODALS --- */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); backdrop-filter: blur(15px); z-index: 50000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .overlay.active { display: flex; }
+        .modal { width: 100%; max-width: 500px; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 40px; padding: 40px; position: relative; max-height: 80vh; overflow-y: auto; }
+        .modal-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #111; cursor: pointer; transition: 0.3s; }
+        .modal-item:hover { padding-left: 10px; color: var(--oax-pink); }
+
+        /* --- NOTIFICACIONES --- */
+        #notification-container { position: fixed; top: 90px; right: 20px; z-index: 100000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast { background: #fff; color: #000; padding: 15px 25px; border-radius: 15px; font-weight: 800; font-size: 0.8rem; transform: translateX(120%); transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); border-left: 5px solid var(--oax-pink); }
+        .toast.active { transform: translateX(0); }
+
+        /* --- CARRITO --- */
+        #cart-panel { position: fixed; right: 0; top: 0; width: 100%; max-width: 420px; height: 100%; background: var(--card); color: var(--text); z-index: 60000; transform: translateX(100%); transition: 0.6s cubic-bezier(0.19, 1, 0.22, 1); border-left: 1px solid var(--border); display: flex; flex-direction: column; }
+        #cart-panel.active { transform: translateX(0); }
+        .km-select { width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); padding: 15px; border-radius: 15px; margin: 15px 0; outline: none; font-family: 'Outfit'; }
+
+        /* --- MACHETES --- */
+        .floating-nav { position: fixed; bottom: 30px; left: 6%; z-index: 9000; display: flex; flex-direction: column; gap: 15px; }
+        .machete { width: 65px; height: 70px; border: 1px solid var(--border); background: var(--card); color: var(--oax-pink); cursor: pointer; clip-path: polygon(10% 0%, 100% 15%, 90% 100%, 0% 85%); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; transition: 0.4s; }
+        .machete:hover { background: var(--oax-pink); color: #000; transform: rotate(5deg) scale(1.1); }
+    </style>
+</head>
+<body>
+
+<header>
+   
+    <div class="logo" onclick="location.reload()">MENUOAXACA</div>
+     <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" aria-label="Cambiar tema" title="Cambiar tema">
+        <i class="fa-solid fa-moon ui-icon" aria-hidden="true"></i>
+    </button>
+    <button class="cart-trigger" onclick="toggleCart()" aria-label="Abrir carrito">
+        <i class="fa-solid fa-bag-shopping ui-icon" aria-hidden="true"></i>
+        <span id="c-count">0</span> | $<span id="c-total">0</span>
+    </button>
+</header>
+
+<div id="notification-container"></div>
+<nav class="cat-nav"><div class="cat-scroll" id="cat-list"></div></nav>
+
+<main>
+    <section style="margin: 0 6% 30px; background: var(--card); color:var(--text); padding: 25px; border-radius: 30px; border: 1px solid var(--border); margin-top: 20px;">
+        <h1 style="font-family:'Syncopate'; font-size:0.68rem; line-height:1.6; color:var(--oax-pink); margin:0 0 9px;">RESTAURANTES Y PLATILLOS DE OAXACA</h1>
+        <p style="font-size:0.82rem; line-height:1.55; color:var(--muted); margin:0 0 16px;">Descubre comida típica oaxaqueña, consulta menús y precios, y explora sabores como tlayudas, moles, memelas, tejate y mezcal.</p>
+        <h2 style="font-family:'Syncopate'; font-size:0.5rem; color:var(--oax-pink); margin:0;">PEDIDO PERSONALIZADO</h2>
+        <div style="display:flex; gap:12px; margin-top:15px;">
+            <input type="text" id="special-in" placeholder="¿Qué necesitas de los mercados?" style="flex:1; background:var(--input-bg); border:1px solid var(--border); padding:15px; border-radius:15px; color:var(--text); outline:none;">
+            <button onclick="addSpecial()" aria-label="Agregar encargo" style="background:var(--oax-pink); color:#000; border:none; width:55px; border-radius:15px; font-size:1.5rem; cursor:pointer;"><i class="fa-solid fa-plus add-special-icon" aria-hidden="true"></i></button>
+        </div>
+    </section>
+    <div class="main-grid" id="product-grid"></div>
+</main>
+
+<div class="floating-nav">
+    <button class="machete" onclick="openMenu('rest')" aria-label="Restaurantes" title="Restaurantes"><i class="fa-solid fa-utensils ui-icon" aria-hidden="true"></i></button>
+    <button class="machete" onclick="openMenu('cultura')" aria-label="Cultura y tours" title="Cultura y tours"><i class="fa-solid fa-landmark ui-icon" aria-hidden="true"></i></button>
+    <button class="machete" onclick="openMenu('night')" aria-label="Mezcal y noche" title="Mezcal y noche"><i class="fa-solid fa-martini-glass-citrus ui-icon" aria-hidden="true"></i></button>
+</div>
+
+<div class="overlay" id="menu-overlay" onclick="closeMenu(event)">
+    <div class="modal">
+        <h2 id="modal-title" style="font-family:'Syncopate'; font-size:0.7rem; color:var(--oax-pink); margin-bottom:25px;">EXPLORAR</h2>
+        <div id="modal-body"></div>
+        <button onclick="closeMenuDirect()" style="margin-top:25px; width:100%; padding:15px; border-radius:15px; background:transparent; border:1px solid var(--border); color:var(--oax-pink); font-family:'Syncopate'; font-size:0.5rem; cursor:pointer;">CERRAR</button>
+    </div>
+</div>
+
+<!-- FICHA DEL PLATILLO: se abre al seleccionar una tarjeta -->
+<div class="overlay" id="product-detail-overlay" onclick="closeProductDetail(event)">
+  <section class="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-name">
+    <button class="detail-close" onclick="closeProductDetailDirect()" aria-label="Cerrar">&times;</button>
+    <div id="product-detail-content"></div>
+  </section>
+</div>
+
+<div id="cart-panel">
+    <div style="padding:30px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-family:'Syncopate'; font-size:0.7rem; color:var(--oax-pink);">ORDEN</h2>
+        <span style="cursor:pointer; font-size:2.5rem; color:var(--oax-pink);" onclick="toggleCart()">&times;</span>
+    </div>
+    <div id="cart-items" style="flex:1; overflow-y:auto; padding:30px;"></div>
+    <div style="padding:30px; background:var(--surface); color:var(--text); border-top:1px solid var(--border);">
+        <label for="delivery-address" style="display:block;font-size:.8rem;font-weight:700;margin-top:8px;">Dirección de entrega</label>
+        <textarea class="km-select" id="delivery-address" rows="2" placeholder="Calle, número, colonia y referencias" style="resize:vertical;min-height:74px;"></textarea>
+        <select class="km-select" id="ship-zone" onchange="updateUI()">
+            <option value="80">Centro / Reforma ($80)</option>
+            <option value="120">San Felipe / Sta Rosa ($120)</option>
+            <option value="150">Xoxocotlán / Tlalixtac ($150)</option>
+            <option value="200">Zonas Lejanas ($200)</option>
+        </select>
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-weight:900; font-size:1.6rem;">
+            <span>TOTAL:</span><span id="final-total" style="color:var(--oax-pink);">$0</span>
+        </div>
+        <button onclick="sendWA()" style="width:100%; padding:20px; border-radius:40px; background:var(--oax-pink); color:#000; font-family:'Syncopate'; font-weight:900; cursor:pointer; border:none;">ENVIAR ORDEN</button>
+    </div>
+</div>
+    
+<script src='https://cdn.jotfor.ms/agent/embedjs/019c9e0e5e4e7d0e9b4c856717cf48a7c744/embed.js?isVoice=1'></script>
+
+
+<script>
+    function toggleTheme() {
+    // 1. Cambia la clase en el body
+    document.body.classList.toggle('day-mode');
+    
+    // 2. Detecta si ahora estamos en modo día
+    const isDay = document.body.classList.contains('day-mode');
+    const btn = document.getElementById('theme-btn');
+    
+    // 3. Cambia el icono según el modo
+    if (isDay) {
+        btn.innerHTML = '<i class="fa-solid fa-sun ui-icon" aria-hidden="true"></i>'; btn.setAttribute('aria-label','Cambiar a modo noche');
+        notify("Modo Día Activado"); // Opcional: mensaje visual
+    } else {
+        btn.innerHTML = '<i class="fa-solid fa-moon ui-icon" aria-hidden="true"></i>'; btn.setAttribute('aria-label','Cambiar a modo día');
+        notify("Modo Noche Activado");
+    }
+    
+    // 4. Opcional: Guardar la preferencia del usuario
+    localStorage.setItem('theme', isDay ? 'day' : 'night');
+}
+
+// Al cargar la página, revisar si ya había una preferencia guardada
+document.addEventListener('DOMContentLoaded', () => {
+    const isDay = localStorage.getItem('theme') === 'day';
+    document.body.classList.toggle('day-mode', isDay);
+    document.getElementById('theme-btn').innerHTML = isDay
+      ? '<i class="fa-solid fa-sun ui-icon" aria-hidden="true"></i>'
+      : '<i class="fa-solid fa-moon ui-icon" aria-hidden="true"></i>';
+});
+  const menus = {
+    rest: {
+        t: "RESTAURANTES",
+        i: [
+            {n: "Criollo", s: "4.8★ - Cocina de Autor", u: "https://menuoaxaca.com/criollo"},
+            {n: "Casa Oaxaca", s: "4.9★ - Tradición", u: "https://menuoaxaca.com/casaoaxaca"},
+            {n: "Levadura de Olla", s: "4.7★ - Raíces", u: "https://menuoaxaca.com/levadura"},
+            {n: "Pitiona", s: "4.6★ - Vanguardia", u: "https://menuoaxaca.com/pitiona"},
+            {n: "Origen", s: "4.8★ - Producto Local", u: "https://menuoaxaca.com/origen"},
+            {n: "Las Quince Letras", s: "4.7★ - Emblemático", u: "https://menuoaxaca.com/15+letras"},
+            {n: "Alfonsina", s: "4.9★ - Rural Gourmet", u: "https://bit.ly/ReservaAlfonsina"},
+            {n: "Ancestral Cocina", s: "4.7★ - Jalatlaco", u: "https://menuoaxaca.com/ancestral"},
+            {n: "La Biznaga", s: "4.5★ - Fusión", u: "https://menuoaxaca.com/biznaga"},
+            {n: "Zandunga", s: "4.6★ - Istmeño", u: "https://menuoaxaca.com/zandunga"},
+            {n: "Los Danzantes", s: "4.7★ - Contemporáneo", u: "https://menuoaxaca.com/danzantes"},
+            {n: "Itanoní", s: "4.8★ - Maíz Criollo", u: "https://menuoaxaca.com/itanoni"},
+            {n: "El Destilado", s: "4.6★ - Tasting Menu", u: "https://menuoaxaca.com/destilado"},
+            {n: "Teocintle", s: "4.9★ - Cocina Mixteca", u: "https://menuoaxaca.com/teocintle"},
+            {n: "Tierra del Sol", s: "4.7★ - Terrazas", u: "https://menuoaxaca.com/tierra-del-sol"},
+            {n: "La Olla", s: "4.5★ - Tradición Casera", u: "https://menuoaxaca.com/laolla"},
+            {n: "Boulenc", s: "4.8★ - Artisan Bakery", u: "https://menuoaxaca.com/boulenc"},
+            {n: "Crudo", s: "4.9★ - Japanese-Oax", u: "https://menuoaxaca.com/crudo"},
+            {n: "Mo-Kalli", s: "4.6★ - Sabor de Hogar", u: "https://menuoaxaca.com/mokalli"},
+            {n: "Tlamanalli", s: "4.8★ - Zapotec Heritage", u: "https://menuoaxaca.com/tlamanalli"},
+            {n: "Tr3s 3 Bistro", s: "4.5★ - Vista Zócalo", u: "https://menuoaxaca.com/tres3"},
+            {n: "Expendio Tradición", s: "4.6★ - Reforma", u: "https://menuoaxaca.com/tradicion"},
+            {n: "La Tequilera", s: "4.4★ - Tradicional", u: "https://menuoaxaca.com/tequilera"},
+            {n: "Catedral", s: "4.7★ - Clásico", u: "https://menuoaxaca.com/catedral"},
+            {n: "Gozobi", s: "4.5★ - Rooftop", u: "https://menuoaxaca.com/gozobi"},
+            {n: "Muss Café", s: "4.7★ - Especialidad", u: "https://menuoaxaca.com/muss"},
+            {n: "Hierba Dulce", s: "4.6★ - Vegano Raíz", u: "https://menuoaxaca.com/hierbadulce"},
+            {n: "Sin Nombre", s: "4.8★ - Alta Cocina Veg", u: "https://menuoaxaca.com/sinnombre"},
+            {n: "Chepiche Café", s: "4.7★ - Jardín Secreto", u: "https://menuoaxaca.com/chepiche"},
+            {n: "La Popular", s: "4.5★ - Mezcal & Food", u: "https://menuoaxaca.com/popular"},
+            {n: "Cabuche", s: "4.6★ - Pozolería Pro", u: "https://menuoaxaca.com/cabuche"},
+            {n: "Doña Vale", s: "4.9★ - Memelas Pop", u: "https://menuoaxaca.com/donavale"},
+            {n: "Pasillo de Humo", s: "4.8★ - Mercado", u: "https://menuoaxaca.com/pasillohumo"},
+            {n: "La Red", s: "4.4★ - Mariscos", u: "https://menuoaxaca.com/lared"},
+            {n: "Pez", s: "4.6★ - Tostadas Top", u: "https://menuoaxaca.com/pez"},
+            {n: "El Escapulario", s: "4.5★ - Moles Reales", u: "https://menuoaxaca.com/escapulario"},
+            {n: "Ancestral", s: "4.7★ - Jalatlaco Style", u: "https://menuoaxaca.com/ancestral"},
+            {n: "Durango 214", s: "4.6★ - Hidden Gem", u: "https://menuoaxaca.com/durango"},
+            {n: "El Típico", s: "4.3★ - Familiar", u: "https://menuoaxaca.com/tipico"},
+            {n: "Comedor Mary", s: "4.8★ - Mercado", u: "https://menuoaxaca.com/mary"},
+            {n: "Biaani' Roo", s: "4.5★ - Istmo Fusion", u: "https://menuoaxaca.com/biaani"},
+            {n: "Kozii", s: "4.7★ - Ramen Oax", u: "https://menuoaxaca.com/kozii"},
+            {n: "Sirilo", s: "4.4★ - Ceviches", u: "https://menuoaxaca.com/sirilo"},
+            {n: "La Toscana", s: "4.5★ - Oax-Italian", u: "https://menuoaxaca.com/toscana"},
+            {n: "Masea", s: "4.8★ - Pan y Maíz", u: "https://menuoaxaca.com/masea"},
+            {n: "Pan:Am", s: "4.7★ - Brunch Clásico", u: "https://menuoaxaca.com/panam"},
+            {n: "Tani Vao", s: "4.6★ - Estofados", u: "https://menuoaxaca.com/tanivao"},
+            {n: "Las Rosas", s: "4.5★ - Caldos", u: "https://menuoaxaca.com/lasrosas"},
+            {n: "Arugula", s: "4.6★ - Healthy Oax", u: "https://menuoaxaca.com/arugula"},
+            {n: "Onnno Lonchería", s: "4.8★ - Modern Brunch", u: "https://menuoaxaca.com/onnno"}
+        ]
+    },
+    cultura: {
+        t: "CULTURA & TOURS",
+        i: [
+            {n: "Monte Albán", s: "4.9★ - Arqueología", u: "https://menuoaxaca.com/montealban"},
+            {n: "MACO", s: "4.5★ - Arte Moderno", u: "https://menuoaxaca.com/maco"},
+            {n: "Santo Domingo", s: "4.9★ - Historia Viva", u: "https://menuoaxaca.com/santodomingo"},
+            {n: "Mitla", s: "4.8★ - Ciudad de Muertos", u: "https://menuoaxaca.com/mitla"},
+            {n: "Hierve el Agua", s: "4.7★ - Paisaje Único", u: "https://menuoaxaca.com/hierveelagua"},
+            {n: "Árbol del Tule", s: "4.7★ - Gigante Milenario", u: "https://menuoaxaca.com/tule"},
+            {n: "IAGO", s: "4.9★ - Artes Gráficas", u: "https://menuoaxaca.com/iago"},
+            {n: "Museo Textil", s: "4.8★ - Arte en Hilo", u: "https://menuoaxaca.com/museotextil"},
+            {n: "Jardín Etnobotánico", s: "4.9★ - Biodiversidad", u: "https://menuoaxaca.com/etnobotanico"},
+            {n: "San Bartolo Coyotepec", s: "4.6★ - Barro Negro", u: "https://menuoaxaca.com/barronegro"},
+            {n: "Teotitlán del Valle", s: "4.8★ - Telares Tradicionales", u: "https://menuoaxaca.com/teotitlan"},
+            {n: "Arrazola", s: "4.5★ - Alebrijes", u: "https://menuoaxaca.com/arrazola"},
+            {n: "Mercado 20 de Noviembre", s: "4.6★ - Gastronomía", u: "https://menuoaxaca.com/20noviembre"},
+            {n: "Mercado de Abastos", s: "4.5★ - Corazón Local", u: "https://menuoaxaca.com/abastos"},
+            {n: "Teatro Alcalá", s: "4.9★ - Joya Neoclásica", u: "https://menuoaxaca.com/teatroalcala"},
+            {n: "Cuilápam de Guerrero", s: "4.7★ - Ex-Convento", u: "https://menuoaxaca.com/cuilapam"},
+            {n: "Santiago Matatlán", s: "4.8★ - Tierra del Mezcal", u: "https://menuoaxaca.com/matatlan"},
+            {n: "Barrio Jalatlaco", s: "4.9★ - Street Art & Color", u: "https://menuoaxaca.com/jalatlaco"},
+            {n: "Barrio Xochimilco", s: "4.7★ - Tradición Textil", u: "https://menuoaxaca.com/xochimilco"},
+            {n: "Centro Álvarez Bravo", s: "4.8★ - Fotografía", u: "https://menuoaxaca.com/cfab"},
+            {n: "Museo Pintores (MUPO)", s: "4.6★ - Arte Oaxaqueño", u: "https://menuoaxaca.com/mupo"},
+            {n: "Planetario Nundehui", s: "4.3★ - Astronomía", u: "https://menuoaxaca.com/planetario"},
+            {n: "Yagul", s: "4.7★ - Cuevas Prehistóricas", u: "https://menuoaxaca.com/yagul"},
+            {n: "Dainzú", s: "4.5★ - Sitio Zapoteco", u: "https://menuoaxaca.com/dainzu"},
+            {n: "San Martín Tilcajete", s: "4.8★ - Tallado en Madera", u: "https://menuoaxaca.com/tilcajete"},
+            {n: "Atzompa", s: "4.6★ - Cerámica Verde", u: "https://menuoaxaca.com/atzompa"},
+            {n: "Sánchez Pascuas", s: "4.7★ - Mercado de Barrio", u: "https://menuoaxaca.com/sanchezpascuas"},
+            {n: "Casa de Juárez", s: "4.5★ - Museo Histórico", u: "https://menuoaxaca.com/casajuarez"},
+            {n: "7 Príncipes", s: "4.6★ - Biblioteca & Cultura", u: "https://menuoaxaca.com/7principes"},
+            {n: "Plaza de la Danza", s: "4.7★ - Eventos & Nieves", u: "https://menuoaxaca.com/plazadanza"},
+            {n: "Catedral Metropolitana", s: "4.8★ - Barroco", u: "https://menuoaxaca.com/catedral"},
+            {n: "Basílica de la Soledad", s: "4.9★ - Patrona de Oaxaca", u: "https://menuoaxaca.com/soledad"},
+            {n: "San Felipe del Agua", s: "4.6★ - Naturaleza", u: "https://menuoaxaca.com/sanfelipe"},
+            {n: "Cerro del Fortín", s: "4.5★ - Mirador Ciudad", u: "https://menuoaxaca.com/fortin"},
+            {n: "Centro Cultural San Pablo", s: "4.9★ - Diseño & Rescate", u: "https://menuoaxaca.com/sanpablo"},
+            {n: "Mercado Tlacolula", s: "4.8★ - Domingo Tradicional", u: "https://menuoaxaca.com/tlacolula"},
+            {n: "Mercado Zaachila", s: "4.7★ - Jueves de Plaza", u: "https://menuoaxaca.com/zaachila"},
+            {n: "Ocotlán de Morelos", s: "4.6★ - Arte Rodolfo Morales", u: "https://menuoaxaca.com/ocotlan"},
+            {n: "Mercado de Etla", s: "4.7★ - Cuna del Quesillo", u: "https://menuoaxaca.com/mercadoetla"},
+            {n: "Auditorio Guelaguetza", s: "4.8★ - Máxima Fiesta", u: "https://menuoaxaca.com/guelaguetza"},
+            {n: "Mezcal Tour Matatlán", s: "4.9★ - Destilación Real", u: "https://menuoaxaca.com/mezcaltour"},
+            {n: "Oax Culinary Experience", s: "4.9★ - Clases de Cocina", u: "https://menuoaxaca.com/cocinaoax"},
+            {n: "Benito Juárez Market", s: "4.6★ - Artesanías", u: "https://menuoaxaca.com/mercadobj"},
+            {n: "Feria del Mezcal", s: "4.5★ - Evento Julio", u: "https://menuoaxaca.com/feriamezcal"},
+            {n: "Noche de Rábanos", s: "4.8★ - Evento Diciembre", u: "https://menuoaxaca.com/rabanos"},
+            {n: "Templo San Matías", s: "4.7★ - Historia Jalatlaco", u: "https://menuoaxaca.com/sanmatias"},
+            {n: "Acueducto Xochimilco", s: "4.6★ - Ingeniería Colonial", u: "https://menuoaxaca.com/acueducto"},
+            {n: "Ex-Hacienda San José", s: "4.4★ - Ruinas & Belleza", u: "https://menuoaxaca.com/exhacienda"},
+            {n: "Capulálpam de Méndez", s: "4.8★ - Pueblo Mágico", u: "https://menuoaxaca.com/capulalpam"},
+            {n: "San José del Pacífico", s: "4.9★ - Montañas & Nubes", u: "https://menuoaxaca.com/sanjosepacifico"}
+        ]
+    },
+    night: {
+        t: "MEZCAL & NOCHE",
+        i: [
+            {n: "Sabina Sabe", s: "4.8★ - Top 50 Bars", u: "https://menuoaxaca.com/sabinasabe"},
+            {n: "Selva", s: "4.9★ - Coctelería de Lujo", u: "https://menuoaxaca.com/selva"},
+            {n: "Archivo Maguey", s: "4.6★ - Mezcal & DJ Set", u: "https://menuoaxaca.com/archivo"},
+            {n: "La Mezcaloteca", s: "4.9★ - Educación Agave", u: "https://menuoaxaca.com/mezcaloteca"},
+            {n: "In Situ", s: "4.8★ - Mezcales Raros", u: "https://menuoaxaca.com/insitu"},
+            {n: "Mezcalogía", s: "4.7★ - Mixología & Jazz", u: "https://menuoaxaca.com/mezcalogia"},
+            {n: "Txalaparta", s: "4.5★ - Fiesta Alternativa", u: "https://menuoaxaca.com/txalaparta"},
+            {n: "La Cueva", s: "4.4★ - Rock & Beer", u: "https://menuoaxaca.com/lacueva"},
+            {n: "Casa El Maguey", s: "4.6★ - Ambiente Local", u: "https://menuoaxaca.com/casamaguey"},
+            {n: "Piedra de la Iguana", s: "4.7★ - Vibes Relajadas", u: "https://menuoaxaca.com/iguana"},
+            {n: "Cuish", s: "4.8★ - Mezcales Silvestres", u: "https://menuoaxaca.com/cuish"},
+            {n: "Los Amantes", s: "4.6★ - Terraza Rooftop", u: "https://menuoaxaca.com/amantes"},
+            {n: "Aguascalientes", s: "4.3★ - Cantina de Culto", u: "https://menuoaxaca.com/aguascalientes"},
+            {n: "Nueva Babel", s: "4.5★ - Música en Vivo", u: "https://menuoaxaca.com/babel"},
+            {n: "Purgatorio", s: "4.6★ - Cocteles Místicos", u: "https://menuoaxaca.com/purgatorio"},
+            {n: "El Cortijo", s: "4.7★ - Tradición Familiar", u: "https://menuoaxaca.com/cortijo"},
+            {n: "La Farola", s: "4.2★ - Cantina Histórica", u: "https://menuoaxaca.com/farola"},
+            {n: "Zapoteco", s: "4.6★ - Tapas & Destilados", u: "https://menuoaxaca.com/zapoteco"},
+            {n: "#9 Speakeasy", s: "4.8★ - Bar Oculto", u: "https://menuoaxaca.com/speakeasy"},
+            {n: "Cenaduría El Barrio", s: "4.7★ - Cena de Noche", u: "https://menuoaxaca.com/cenaduria"},
+            {n: "Oaxaca Brewing Co.", s: "4.8★ - Cerveza Local", u: "https://menuoaxaca.com/brewing"},
+            {n: "Santísima Flor", s: "4.7★ - Tap Station", u: "https://menuoaxaca.com/santisima"},
+            {n: "Consejo Cervecero", s: "4.6★ - Burgers & Craft", u: "https://menuoaxaca.com/consejo"},
+            {n: "Colectivo Mezcal", s: "4.8★ - Catas Directas", u: "https://menuoaxaca.com/colectivo"},
+            {n: "La Santísima", s: "4.5★ - Mezcal Grill", u: "https://menuoaxaca.com/santisimabar"},
+            {n: "Pizca", s: "4.7★ - Coctelería Íntima", u: "https://menuoaxaca.com/pizca"},
+            {n: "Mesón del Olivo", s: "4.6★ - Wine & Cheese", u: "https://menuoaxaca.com/mesonolivo"},
+            {n: "Bar de la Azotea", s: "4.4★ - Chill Out", u: "https://menuoaxaca.com/azotea"},
+            {n: "Mezcalite", s: "4.5★ - Mezcales de Sabor", u: "https://menuoaxaca.com/mezcalite"},
+            {n: "Mezcalero", s: "4.6★ - Social Bar", u: "https://menuoaxaca.com/mezcalero"},
+            {n: "Bar el Paseo", s: "4.5★ - Terraza Reforma", u: "https://menuoaxaca.com/elpaseo"},
+            {n: "Piquete Zina", s: "4.7★ - Cantina Moderna", u: "https://menuoaxaca.com/piquete"},
+            {n: "Expendio Tradición", s: "4.6★ - Noches de Diseño", u: "https://menuoaxaca.com/expendionight"},
+            {n: "La Mezcalería", s: "4.5★ - Santo Domingo Hub", u: "https://menuoaxaca.com/mezcaleria"},
+            {n: "El Destilado Bar", s: "4.8★ - Mixología Top", u: "https://menuoaxaca.com/destiladobar"},
+            {n: "Cantina El Salón", s: "4.3★ - Auténtico Local", u: "https://menuoaxaca.com/salon"},
+            {n: "Maguey y Maíz", s: "4.7★ - Maridaje de Noche", u: "https://menuoaxaca.com/magueymaiz"},
+            {n: "Terraza del Fortín", s: "4.6★ - Luces de Ciudad", u: "https://menuoaxaca.com/terraza"},
+            {n: "Casa Embajador", s: "4.5★ - Destilados Premium", u: "https://menuoaxaca.com/embajador"},
+            {n: "Humar", s: "4.6★ - Mariscos & Mezcal", u: "https://menuoaxaca.com/humar"},
+            {n: "Vaca Marina", s: "4.7★ - Grill & Rooftop", u: "https://menuoaxaca.com/vacamarina"},
+            {n: "El Cortijo Tasting", s: "4.8★ - Cata Privada", u: "https://menuoaxaca.com/cortijotasting"},
+            {n: "La Tentación", s: "4.4★ - Ritmos Latinos", u: "https://menuoaxaca.com/tentacion"},
+            {n: "Bar Central", s: "4.6★ - Escena Indie", u: "https://menuoaxaca.com/central"},
+            {n: "Mezcal Lab", s: "4.7★ - Laboratorio Agave", u: "https://menuoaxaca.com/mezcallab"},
+            {n: "Rooftop 105", s: "4.6★ - Vista Moderna", u: "https://menuoaxaca.com/rooftop105"},
+            {n: "Bar los Guajolotes", s: "4.2★ - Tradición Etla", u: "https://menuoaxaca.com/guajolotes"},
+            {n: "Cervecería Tierra Blanca", s: "4.7★ - Draft Oaxaqueño", u: "https://menuoaxaca.com/tierrablanca"},
+            {n: "Mezcal de la Casa", s: "4.6★ - Galería & Bar", u: "https://menuoaxaca.com/casamezcal"}
+        ]
+    }
+};
+
+  const db = [
+    // 1-10: Los Clásicos de Oro
+    { id: 1, cat: '🥘 Tradicional', res: 'El Negro', url: 'https://menuoaxaca.com/elnegro', restaurantes: [{ res: 'El Negro', url: 'https://menuoaxaca.com/elnegro' }, { res: 'Lupita', url: 'https://www.google.com/maps/search/?api=1&query=Restaurante+Lupita+Oaxaca' }], n: 'Tlayuda con Tasajo', p: 185, img: 'https://s3-media0.fl.yelpcdn.com/bphoto/eU86YqhX-TEk-ZXniWqs_A/348s.jpg' },
+    { id: 2, cat: '🍴 Gourmet', res: 'Alfonsina', url: 'https://menuoaxaca.com/alfonsina', n: 'Mole Blanco', p: 295, img: 'https://imagenes.excelsior.com.mx/files/main_image_375_249/uploads/2025/08/19/692099f982653.jpeg' },
+    { id: 3, cat: '🌮 Antojos', res: 'Doña Vale', url: 'https://menuoaxaca.com/donavale', n: 'Memela Morita', p: 120, img: 'https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_800,h_600/https://traveltooaxaca.com/wp-content/uploads/2023/02/memelas-oaxaca-mexico.jpg' },
+    { id: 4, cat: '🥃 Mezcal', res: 'Sabina Sabe', url: 'https://menuoaxaca.com/sabinasabe', n: 'Mezcal de la Casa', p: 450, img: 'https://glass-glass.com.mx/wp-content/uploads/2023/08/GCVACA011-2.jpg' },
+    { id: 5, cat: '🥘 Tradicional', res: 'La Coronita', url: 'https://menuoaxaca.com/lacoronita', n: '7 Moles Oaxaqueños', p: 380, img: 'https://lirp.cdn-website.com/6402eb3e/dms3rep/multi/opt/Moles-1920w.jpg' },
+    { id: 6, cat: '🌮 Antojos', res: 'Mercado de Abastos', url: 'https://menuoaxaca.com/abastos', n: 'Empanada de Amarillo', p: 65, img: 'https://i.pinimg.com/474x/88/8a/c7/888ac77aa77c248261518fc7bd37a226.jpg' },
+    { id: 7, cat: '🥘 Tradicional', res: 'Las Quince Letras', url: 'https://menuoaxaca.com/15letras', n: 'Chiles en Nogada Oaxaqueño', p: 240, img: 'https://oaxaca.quadratin.com.mx/www/wp-content/uploads/2020/09/chiles1-1024x576.jpg' },
+    { id: 8, cat: '🍴 Gourmet', res: 'Casa Oaxaca', url: 'https://menuoaxaca.com/casaoaxaca', n: 'Lechón en Mole Manchamanteles', p: 420, img: 'https://www.cocinarygozar.com/wp-content/uploads/2015/11/mancha-manteles-cocinar-y-gozar-1.jpg' },
+    { id: 9, cat: '☕ Bebidas', res: 'Tejate Huayapam', url: 'https://menuoaxaca.com/tejate', n: 'Tejate Tradicional (Litro)', p: 85, img: 'https://wp.rutopia.com/wp-content/uploads/2022/04/tejate.jpg' },
+    { id: 10, cat: '🌮 Antojos', res: 'Tacos del Carmen', url: 'https://menuoaxaca.com/delcarmen', n: 'Taco de Chile Relleno', p: 45, img: 'https://cdn7.kiwilimon.com/recetaimagen/40398/640x640/53682.jpg.jpg' },
+
+    // 11-20: Tendencias y Barrios
+    { id: 11, cat: '🥘 Tradicional', res: 'Pasillo de Humo', url: 'https://menuoaxaca.com/pasillohumo', n: 'Parrillada de Carnes', p: 550, img: 'https://lh5.googleusercontent.com/proxy/FczpOPw3fg45Xm27OEvQODRIHABiRxjIhojqPgIXKey5eAjKJEKQ2vGJxu3OeyyEixzCHW64nBbhxRwh1hZv4am7CAX56dhbdf4WJO-4yNo-JwvYGleZvn7_wZTiwhtjpzUmgErlkLaVyOJ8IAy_EBc3U8cmq5A1' },
+    { id: 12, cat: '🍮 Postres', res: 'Nieves La Soledad', url: 'https://menuoaxaca.com/lasoledad', n: 'Nieve de Leche Quemada con Tuna', p: 75, img: 'https://lechecontuna.com/wp-content/uploads/2018/05/lrche-con-tuna.jpg' },
+    { id: 13, cat: '🥘 Tradicional', res: 'Itanoní', url: 'https://menuoaxaca.com/itanoni', n: 'Tetela de Frijol con Quesillo', p: 95, img: 'https://www.mexicoenmicocina.com/wp-content/uploads/2022/08/Tetelas-Oaxaquen%CC%83as-receta-1A-500x500.jpg' },
+    { id: 14, cat: '🌮 Antojos', res: 'Tacos del Llano', url: 'https://menuoaxaca.com/tacosllano', n: 'Tacos de Tasajo al pastor', p: 110, img: 'https://comedera.com/wp-content/uploads/sites/9/2017/08/tacos-al-pastor-receta.jpg' },
+    { id: 15, cat: '🥘 Tradicional', res: 'Ancestral Cocina', url: 'https://menuoaxaca.com/ancestral', n: 'Guajolote en Mole Negro', p: 320, img: 'https://pbs.twimg.com/media/Ec0eEamUcAUFptw.jpg' },
+    { id: 16, cat: '🌮 Antojos', res: 'Cenaduría El Barrio', url: 'https://menuoaxaca.com/elbarrio', n: 'Pozole Mixteco', p: 145, img: 'https://lechecontuna.com/wp-content/uploads/2021/03/POZOLE2-scaled.jpg' },
+    { id: 17, cat: '🥘 Tradicional', res: 'Levadura de Olla', url: 'https://menuoaxaca.com/levadura', n: 'Tamal de Tichinda', p: 130, img: 'https://i.pinimg.com/736x/6d/9d/2c/6d9d2ca8014afb9698c3d05d04de1ad4.jpg' },
+    { id: 18, cat: '🍹 Bebidas', res: 'Agua de Casilda', url: 'https://menuoaxaca.com/casilda', n: 'Agua de Chilacayote', p: 45, img: 'https://www.mexicodesconocido.com.mx/wp-content/uploads/2019/01/agua-chilcayota.jpg' },
+    { id: 19, cat: '🍴 Gourmet', res: 'Origen', url: 'https://menuoaxaca.com/origen', n: 'Risotto de Hongos de la Sierra', p: 385, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmDNwaD284r__t4mM0S4piaFb9TZowbIFBmA&s' },
+    { id: 20, cat: '🌮 Antojos', res: 'Mercado de la Merced', url: 'https://menuoaxaca.com/merced', n: 'Enchiladas de Coloradito', p: 95, img: 'https://preview.redd.it/a-particularly-good-enchilada-in-coloradito-v0-tep5zip28ymc1.jpeg?auto=webp&s=2640043077bbf7816f72426e4853ef66f68886f7' },
+
+    // 21-30: Sabores de los Valles
+    { id: 21, cat: '🥘 Tradicional', res: 'Tani-Vao', url: 'https://menuoaxaca.com/tanivao', n: 'Pechuga de Pollo en Estofado', p: 190, img: 'https://www.paulinacocina.net/wp-content/uploads/2020/10/estofado-de-pollo-con-papas.jpg' },
+    { id: 22, cat: '🥃 Mezcal', res: 'La Mezcaloteca', url: 'https://menuoaxaca.com/mezcaloteca', n: 'Cata de 3 Mezcales Silvestres (Reservacion)', p: 650, img: 'https://mezcaloteca.com/cdn/shop/files/FOTO_DE_DIRECCION_INICIO_300x.png?v=1684601822' },
+    { id: 23, cat: '🌮 Antojos', res: 'Tacos del Roy', url: 'https://menuoaxaca.com/tacosdelroy', n: 'Taco de Chicharrón Prensado', p: 38, img: 'https://mictlanantojitosveganos.com/wp-content/uploads/2024/07/IMG_3816-scaled.jpeg' },
+    { id: 24, cat: '🍮 Postres', res: 'Panadería San Agustín', url: 'https://menuoaxaca.com/sanagustin', n: 'Chocolate Caliente y Pan de Yema', p: 115, img: 'https://i.pinimg.com/564x/4e/75/c6/4e75c668161199e10ef22ebe1a56991e.jpg' },
+    { id: 25, cat: '🥘 Tradicional', res: 'Restaurante Coronita', url: 'https://menuoaxaca.com/coronita', n: 'Platón de Carnes Oaxaqueñas', p: 480, img: 'https://i.pinimg.com/736x/bb/fe/9b/bbfe9bf49dd7692060c22c51f52f3402.jpg' },
+    { id: 26, cat: '🌮 Antojos', res: 'Memelas de San Agustín', url: 'https://menuoaxaca.com/sanagustin', n: 'Memela con Asiento y Quesillo', p: 35, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfldM_jwDJ83ifXqCVh6sIHEnrxjvx7u0waw&s' },
+    { id: 27, cat: '🍴 Gourmet', res: 'Pitiona', url: 'https://menuoaxaca.com/pitiona', n: 'Sopa de Guías con Chochoyotes', p: 210, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_Rjgr-Vz9DdXqqzKxmL50WcIIVG0p1Uj7hQ&s' },
+    { id: 28, cat: '🦐 Mariscos', res: 'Pez Muy Oaxaqueño', url: 'https://menuoaxaca.com/pez', n: 'Tostada de Pulpo al Ajillo', p: 165, img: 'https://www.gob.mx/cms/uploads/article/main_image/106670/ajillopulpo.jpg' },
+    { id: 29, cat: '🌮 Antojos', res: 'Tacos de Lechón El Güero', url: 'https://menuoaxaca.com/elguero', n: 'Orden de Tacos de Lechón', p: 90, img: 'https://images.recetasmexas.com/images/recipes/1774805341618-tacos-de-lechon.webp' },
+    { id: 30, cat: '🥘 Tradicional', res: 'La Biznaga', url: 'https://menuoaxaca.com/biznaga', n: 'Enchiladas de Mole de Olla', p: 195, img: 'https://www.turimexico.com/wp-content/uploads/2016/09/Receta-Enchiladas-de-Mole-Oaxaque%C3%B1o-900x500.jpg' },
+
+    // 31-40: Joyas Escondidas
+    { id: 31, cat: '🍹 Bebidas', res: 'Café de Chiripa', url: 'https://menuoaxaca.com/chiripa', n: 'Cold Brew con Mezcal', p: 125, img: 'https://cdn-3.expansion.mx/dims4/default/9e56605/2147483647/resize/1280x/quality/90/?url=https%3A%2F%2Fcdn-3.expansion.mx%2F64%2Fbc%2F777671174261a8333494bc932c5e%2Fcold-brew.jpg' },
+    { id: 32, cat: '🌮 Antojos', res: 'Tamales de la Soledad', url: 'https://menuoaxaca.com/tamalessoledad', n: 'Tamal de Chepil con Salsa', p: 25, img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhT1iQ0-cnaWrkKo8dUy89M9sz_FDMjePxaqIwm2ADk4yvgXZ3NBeD8ecf1pX-_w867yXdlHs7ICOXewyoscNQRAsttKyq2LT9J_ANrUEQTFJ8NrHkq7n0YH42voWfWvQbILIjJ6NzFSws/s1600/received_212149383444638.jpeg' },
+    { id: 33, cat: '🍮 Postres', res: 'Nieves El Tule', url: 'https://menuoaxaca.com/eltule', n: 'Nieve de Mezcal con Sal de Gusano', p: 60, img: 'https://cdn7.kiwilimon.com/recetaimagen/37970/1200x600/48332.jpg.webp' },
+    { id: 34, cat: '🥘 Tradicional', res: 'Las Rosas', url: 'https://menuoaxaca.com/lasrosas', n: 'Caldo de Gato (Tradicional)', p: 155, img: 'https://cocina-casera.com/mx/wp-content/uploads/2018/04/caldo-de-gato.jpg' },
+    { id: 35, cat: '🥘 Tradicional', res: 'Mercado Sánchez Pascuas', url: 'https://menuoaxaca.com/sanchezpascuas', n: 'Tamal de Dulce con Pasitas', p: 25, img: 'https://i.pinimg.com/474x/0c/ec/e9/0cece9261637b6e76175bf3232f99c14.jpg' },
+    { id: 36, cat: '🌮 Antojos', res: 'Tacos de la Vía', url: 'https://menuoaxaca.com/tacosvia', n: 'Taco de Chiles Rellenos Capeados', p: 40, img: 'https://www.huevosanjuan.com.mx/uploads/images/receta-taco-de-chile-relleno-al-pastor-334.png' },
+    { id: 37, cat: '🥘 Tradicional', res: 'El Destilado', url: 'https://menuoaxaca.com/eldestilado', n: 'Menú de Pasos (Degustación)', p: 1250, img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700' },
+    { id: 38, cat: '☕ Bebidas', res: 'Chocolate Mayordomo', url: 'https://menuoaxaca.com/mayordomo', n: 'Frappé de Chocolate Amargo', p: 75, img: 'https://pbs.twimg.com/media/DC-wwdSV0AABRaF.jpg' },
+    { id: 39, cat: '🌮 Antojos', res: 'Quesadillas de la Reforma', url: 'https://menuoaxaca.com/reforma', n: 'Quesadilla de Flor de Calabaza', p: 45, img: 'https://cocinamia.com.mx/wp-content/uploads/2021/03/flordecalabaza-1-1100x500.jpg' },
+    { id: 40, cat: '🥘 Tradicional', res: 'Restaurante Tlamanalli', url: 'https://menuoaxaca.com/tlamanalli', n: 'Sopa de Calabaza y Elote', p: 180, img: 'https://img-global.cpcdn.com/recipes/1330604659baa8bf/680x781cq80/sopa-de-calabacitas-y-elote-foto-principal.jpg' },
+
+    // 41-50: El Cierre de la Primera Tanda
+    { id: 41, cat: '🍴 Gourmet', res: 'Zandunga', url: 'https://menuoaxaca.com/zandunga', n: 'Garnachas Istmeñas (Orden)', p: 160, img: 'https://static.wixstatic.com/media/7ea955_c9187a6d048b449a8f7e781722f95e59~mv2.jpg/v1/fill/w_1000,h_750,al_c,q_85,usm_0.66_1.00_0.01/7ea955_c9187a6d048b449a8f7e781722f95e59~mv2.jpg' },
+    { id: 42, cat: '🥃 Mezcal', res: 'Expendio Tradición', url: 'https://menuoaxaca.com/tradicion', n: 'Cóctel de Mezcal con Maracuyá', p: 140, img: 'https://i0.wp.com/hotbook.mx/wp-content/uploads/2022/06/mezcalina-de-maracuya-3-deliciosos-cocteles-de-mezcal-para-este-verano.jpeg?resize=960%2C640&ssl=1' },
+    { id: 43, cat: '🥘 Tradicional', res: 'La Popular', url: 'https://menuoaxaca.com/lapopular', n: 'Costilla en Salsa de Chicatana', p: 275, img: 'https://images.unsplash.com/photo-1544124499-58912cbddaad?w=700' },
+    { id: 44, cat: '🌮 Antojos', res: 'Tacos de Cazuela El Carmen', url: 'https://menuoaxaca.com/elcarmencazuela', n: 'Taco de Guisado Tradicional', p: 35, img: 'https://mbmarcobeteta.com/wp-content/uploads/2022/11/TACOS-DEL-CARMEN.jpg' },
+    { id: 45, cat: '🥘 Tradicional', res: 'Guiie Ngola', url: 'https://menuoaxaca.com/guiiengola', n: 'Pollo Garnachero Istmeño', p: 185, img: 'https://img-global.cpcdn.com/recipes/d59a0fa400cd259c/1200x630cq80/photo.jpg' },
+    { id: 46, cat: '🌮 Antojos', res: 'Mercado de Tlacolula', url: 'https://menuoaxaca.com/tlacolula', n: 'Barbacoa de Tlacolula (Orden)', p: 220, img: 'https://lechecontuna.com/wp-content/uploads/2021/09/Don-Pedro-14lct.jpg' },
+    { id: 47, cat: '🍹 Bebidas', res: 'Boulenc', url: 'https://menuoaxaca.com/boulenc', n: 'Kombucha Artesanal de la Casa', p: 95, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGPoEmvNURoq_LryfhmEVODxNfZ_6Kyoa9CQ&s' },
+    { id: 48, cat: '🥘 Tradicional', res: 'Las Quince Letras', url: 'https://menuoaxaca.com/15letras', n: 'Trilogía de Moles', p: 310, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmDKtyFjBj-NKCN5mH8mrz03-i-AJNWV4uDw&s' },
+    { id: 49, cat: '🌮 Antojos', res: 'Tacos de Cazuela "La Güera"', url: 'https://menuoaxaca.com/laguera', n: 'Taco de Chicharrón en Salsa Verde', p: 35, img: 'https://www.maseca.com.mx/media/1396/tacos_chicharron.jpg' },
+    { id: 50, cat: '🍮 Postres', res: 'Muss Café', url: 'https://menuoaxaca.com/muss', n: 'Affogato con Mezcal y Vainilla', p: 110, img: 'https://www.cocinadelirante.com/sites/default/files/images/2024/09/como-hacer-affogato.jpg' },
+
+    // 51-60: Joyas de Barrio
+    { id: 51, cat: '🥘 Tradicional', res: 'La Redención', url: 'https://menuoaxaca.com/redencion', n: 'Conejo en Adobo de Chile Pasilla', p: 245, img: 'https://www.la-cocina-mexicana.com/base/stock/Recipe/conejo-en-adobo/conejo-en-adobo_web.jpg' },
+    { id: 52, cat: '🌮 Antojos', res: 'Cenaduría Santa Lucía', url: 'https://menuoaxaca.com/santalucia', n: 'Patas de Cerdo en Vinagre', p: 85, img: 'https://www.cocinarygozar.com/wp-content/uploads/2017/06/patas-de-puerco-en-escabeche.jpg' },
+    { id: 53, cat: '🥘 Tradicional', res: 'El Típico', url: 'https://menuoaxaca.com/tipico', n: 'Caldo de Res con Verduras', p: 135, img: 'https://rumbameats.com/wp-content/uploads/2022/08/caldo-de-res_belinda.jpg' },
+    { id: 54, cat: '🍹 Bebidas', res: 'La Cosecha', url: 'https://menuoaxaca.com/cosecha', n: 'Agua de Zapote Negro', p: 40, img: 'https://www.infobae.com/new-resizer/W5k-if65TaLR9fSosJzIU9SPnio=/arc-anglerfish-arc2-prod-infobae/public/5SUKS4QOTNGDDOJEYVYE65TYWU.jpg' },
+    { id: 55, cat: '🍴 Gourmet', res: 'Crudo', url: 'https://menuoaxaca.com/crudo', n: 'Omakase Oaxaqueño (Cena)', p: 950, img: 'https://i0.wp.com/foodandpleasure.com/wp-content/uploads/2023/07/crudo-omakase-oaxaca8.jpg?resize=600%2C847&ssl=1' },
+    { id: 56, cat: '🌮 Antojos', res: 'Tacos "El Primo"', url: 'https://menuoaxaca.com/elprimo', n: 'Taco de Lengua a la Plancha', p: 45, img: 'https://64.media.tumblr.com/bab4121f75c108f178929cf355a0fbfe/3706d3b17602b132-ac/s1280x1920/31c3d90be6af9ecbd4672985a7f9d5cb7b424060.jpg' },
+    { id: 57, cat: '🥘 Tradicional', res: 'Restaurante El Escapulario', url: 'https://menuoaxaca.com/escapulario', n: 'Mole de Caderas (Temporada)', p: 580, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTIEAIPlFnrJIrkS4LGw98WSOPbt4vjIS31w&s' },
+    { id: 58, cat: '🥞 Desayunos', res: 'Pan:Am', url: 'https://menuoaxaca.com/panam', n: 'Chilaquiles en Salsa de Chile Seco', p: 165, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwp1mPbcM3dkMxQitkcFBzq8hRDCsPuy7Vh2FtfX2bgOSkz_dRYf4iCMM&s=10' },
+    { id: 59, cat: '🌮 Antojos', res: 'Mercado de San Pascua', url: 'https://menuoaxaca.com/sanchezpascuas', n: 'Piedrazo (Pan con Vinagre)', p: 35, img: 'https://i0.wp.com/foodandwineespanol.com/wp-content/uploads/2020/08/Piedrazo-Oaxaca.webp?fit=2560%2C1440&ssl=1' },
+    { id: 60, cat: '🍹 Bebidas', res: 'In Situ', url: 'https://menuoaxaca.com/insitu', n: 'Mezcal de Pechuga (Copa)', p: 180, img: 'https://i0.wp.com/foodandwineespanol.com/wp-content/uploads/2020/09/horneado-mezcal-de-pechuga.webp?fit=2560%2C1440&ssl=1' },
+
+    // 61-70: Nuevos Conceptos
+    { id: 61, cat: '🍴 Gourmet', res: 'Teocintle', url: 'https://menuoaxaca.com/teocintle', n: 'Menú Degustación 5 Tiempos', p: 750, img: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/c5/26/ee/caption.jpg?w=1100&h=1100&s=1' },
+    { id: 62, cat: '🦐 Mariscos', res: 'La Red', url: 'https://menuoaxaca.com/lared', n: 'Caldo de Camarón Gigante', p: 210, img: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/46/9e/21/sopa-de-mariscos.jpg?w=1100&h=1100&s=1' },
+    { id: 63, cat: '🌮 Antojos', res: 'Tacos Del Carmen', url: 'https://menuoaxaca.com/tacosvia', n: 'Taco de Chile de Agua Relleno', p: 48, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsX9pzqoVieDuEOeyyRV8U3Hy8rviolDmA1g&s' },
+    { id: 64, cat: '🥘 Tradicional', res: 'Los Danzantes', url: 'https://menuoaxaca.com/danzantes', n: 'Hoja Santa con Quesillo', p: 145, img: 'https://media-cdn.tripadvisor.com/media/photo-s/05/19/dd/66/hoja-santa-rellena-con.jpg' },
+    { id: 65, cat: '🍮 Postres', res: 'Nieves El Tule', url: 'https://menuoaxaca.com/eltule', n: 'Nieve de Leche Quemada (Litro)', p: 180, img: 'https://patijinich.com/es/wp-content/uploads/sites/3/2017/12/603-helado-de-leche-quemada-con-galletas-de-animalitos.jpg' },
+    { id: 66, cat: '🥞 Desayunos', res: 'Comedor Mary', url: 'https://menuoaxaca.com/mary', n: 'Entomatadas con Cecina', p: 110, img: 'https://munchieslab.com.mx/wp-content/uploads/2025/04/portada-entomatadas-con-cecina.jpg' },
+    { id: 67, cat: '🍹 Bebidas', res: 'Terraza Los Amantes', url: 'https://menuoaxaca.com/amantes', n: 'Margarita de Tuna Roja', p: 165, img: 'https://www.cardenasmarkets.com/wp-content/uploads/fly-images/2301/prickly-pear-margarita-hero-image-1464x920-c.jpg' },
+    { id: 68, cat: '🌮 Antojos', res: 'Quesadillas "La China"', url: 'https://menuoaxaca.com/lachina', n: 'Garnacha de Salina Cruz', p: 22, img: 'https://media-cdn.tripadvisor.com/media/photo-s/29/aa/03/01/uno-de-los-platillos.jpg' },
+    { id: 69, cat: '🥘 Tradicional', res: 'La Olla', url: 'https://menuoaxaca.com/laolla', n: 'Sopa de Tortilla Oaxaqueña', p: 125, img: 'https://www.mylatinatable.com/wp-content/uploads/2017/02/sopa-de-tortilla-1024x708.jpg.webp' },
+    { id: 70, cat: '🍴 Gourmet', res: 'Tierra del Sol', url: 'https://menuoaxaca.com/tierradelsol', n: 'Tetela', p: 285, img: 'https://i0.wp.com/gudomagazine.com/wp-content/uploads/2023/10/tetelas-que-son-4.jpg?resize=1024%2C678&ssl=1' },
+
+    // 71-80: Secretos de Zaachila y Etla
+    { id: 71, cat: '🥘 Tradicional', res: 'Mercado de Zaachila', url: 'https://menuoaxaca.com/zaachila', n: 'Barbacoa de Rollo', p: 240, img: 'https://pbs.twimg.com/media/Evr5SHLWEAEPanE.jpg' },
+    { id: 72, cat: '🌮 Antojos', res: 'Memelas "La Güerita"', url: 'https://menuoaxaca.com/guerita', n: 'Memela con Chicharrón', p: 45, img: 'https://i.redd.it/quesadilla-de-chicharr%C3%B3n-y-memela-v0-vs03m49vxjka1.jpg?width=3024&format=pjpg&auto=webp&s=2e00b506c28a50a8cdbaee0ee16e72cc6ad556aa' },
+    { id: 73, cat: '🥘 Tradicional', res: 'El Milenario', url: 'https://menuoaxaca.com/milenario', n: 'Higaditos de Boda', p: 160, img: 'https://oaxaca.eluniversal.com.mx/resizer/v2/V3XCPL6X5BETNCPVFG4QR6OZ6A.jpg?auth=2766a087f7a6fdcf2ad1d3095c99d3549c086fea6399ffc6bf0df235f75c0434&smart=true&height=666' },
+    { id: 74, cat: '🥘 Tradicional', res: 'Alebrije Rest', url: 'https://menuoaxaca.com/alebrijerest', n: 'Mojarra frita', p: 100, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyBskDcwvN_Rsi13jbhJ1LZR0ptrXypLrj8zt8_rbztM4DdpdkPGL_GvY&s=10' },
+    { id: 75, cat: '🍴 Gourmet', res: 'Cobarde', url: 'https://menuoaxaca.com/cobarde', n: 'Taco de Pato al Pastor', p: 210, img: 'https://media-cdn.tripadvisor.com/media/photo-s/12/56/74/38/taco-de-pato-al-pastor.jpg' },
+    { id: 76, cat: '🥘 Tradicional', res: 'Mercado de Etla', url: 'https://menuoaxaca.com/etla', n: 'Quesillo Fresco (Kilo)', p: 190, img: 'https://http2.mlstatic.com/D_NQ_NP_949877-MLM95592352817_102025-O.webp' },
+    { id: 77, cat: '🥞 Desayunos', res: 'Arugula', url: 'https://menuoaxaca.com/arugula', n: 'Enmoladas de Coloradito', p: 155, img: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=700' },
+    { id: 78, cat: '🍮 Postres', res: 'Boulenc', url: 'https://menuoaxaca.com/boulenc', n: 'Roll de Canela y Cardamomo', p: 65, img: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=700' },
+    { id: 79, cat: '🌮 Antojos', res: 'Tacos de Juanito', url: 'https://menuoaxaca.com/juanito', n: 'Taco de Cabeza al Vapor', p: 22, img: 'https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?w=700' },
+    { id: 80, cat: '🥘 Tradicional', res: 'Restaurante Catedral', url: 'https://menuoaxaca.com/catedral', n: 'Mole Negro Tradicional', p: 345, img: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=700' },
+
+    // 81-90: La Ruta Pro
+    { id: 81, cat: '🍴 Gourmet', res: 'Sin Nombre', url: 'https://menuoaxaca.com/sinnombre', n: 'Coliflor Rostizada al Miso', p: 230, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqjoBgHWVSXgd8V6uADlkRY8ur35VwuJ4D1A&s' },
+    { id: 82, cat: '🥘 Tradicional', res: 'Mariscos El Patas', url: 'https://menuoaxaca.com/elpatas', n: 'Aguachile de Cecina', p: 195, img: 'https://bachoco.com.mx/descubre/wp-content/uploads/2022/10/SLIDE_1000x565.png' },
+    { id: 83, cat: '🌮 Antojos', res: 'El Lechoncito de Oro', url: 'https://menuoaxaca.com/lechoncito', n: 'Taco de Chicharrón con Salsa', p: 35, img: 'https://www.marianos.com/content/v2/binary/image/500x500patijinich_chicharronensalsarojatacos_3copy2.jpg' },
+    { id: 84, cat: '🍹 Bebidas', res: 'Selva Oaxaca', url: 'https://menuoaxaca.com/selva', n: 'Coctel Selva (Botanicals)', p: 220, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ9ONFDgSMNTMzMuAlC75HXPhuDKJObhGsEA&s' },
+    { id: 85, cat: '🥞 Desayunos', res: 'Chepiche Café', url: 'https://menuoaxaca.com/chepiche', n: 'Omelette de Flores Silvestres', p: 175, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThVXXa1rA5OuqLMTF6VCqr6dKWi1eW3U1AJg&s' },
+    { id: 86, cat: '🥘 Tradicional', res: 'Mercado de la Merced', url: 'https://menuoaxaca.com/merced', n: 'Consomé de Chivo', p: 120, img: 'https://media.cocinavital.mx/2021/10/consome-diferencia.jpg' },
+    { id: 87, cat: '🌮 Antojos', res: 'Tacos Al Pastor "El Compa"', url: 'https://menuoaxaca.com/elcompa', n: 'Gringa de Pastor Oaxaqueño', p: 85, img: 'https://www.gustoxmexico.com/images/gringa-de-pastor.webp' },
+    { id: 88, cat: '🥘 Tradicional', res: 'Restaurante Coronita', url: 'https://menuoaxaca.com/coronita', n: 'Estofado de Almendras', p: 290, img: 'https://admin.animalgourmet.com/wp-content/uploads/2016/06/estofado.jpg' },
+    { id: 89, cat: '🍮 Postres', res: 'Chocolatería Texier', url: 'https://menuoaxaca.com/texier', n: 'Trufa de Mezcal Añejo', p: 45, img: 'https://i0.wp.com/dioscacao.com/wp-content/uploads/2023/10/trufas-mezcal.jpg?fit=1500%2C2251&ssl=1' },
+    { id: 90, cat: '🥘 Tradicional', res: 'Gozobi', url: 'https://menuoaxaca.com/gozobi', n: 'Tlayuda de Camarones', p: 245, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpFddGkzBHP5ziUuljh2hEmBOAPNws2wGjzw&s' },
+
+    // 91-100: El Gran Cierre
+    { id: 91, cat: '🍹 Bebidas', res: 'Mezcalite', url: 'https://menuoaxaca.com/mezcalite', n: 'Granizado de Mezcal con Mango', p: 95, img: 'https://i0.wp.com/natirecetascaseras.com/wp-content/uploads/2025/05/granizado-de-mango-picante-dulzura-tropical-con-un-toque-by-nati-recetas-caseras.jpg?fit=1200%2C1200&ssl=1&w=640' },
+    { id: 92, cat: '🌮 Antojos', res: 'Mercado de Abastos', url: 'https://menuoaxaca.com/abastos', n: 'Taco de Moronga', p: 28, img: 'https://images.recetasmexas.com/images/recipes/1774548701719-tacos-de-moronga-4x3.webp' },
+    { id: 93, cat: '🥘 Tradicional', res: 'Cabuche', url: 'https://menuoaxaca.com/cabuche', n: 'Pozole Seco Oaxaqueño', p: 155, img: 'https://i.pinimg.com/564x/f2/cc/13/f2cc13f7686d8b814bd4220e8fda4639.jpg' },
+    { id: 94, cat: '🥞 Desayunos', res: 'Masea Trigo y Maíz', url: 'https://menuoaxaca.com/masea', n: 'Concha de Chocolate con Nata', p: 55, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRx9SwSnHvJsUjgnDFZbe0EirUB3J8vVFqqg&s' },
+    { id: 95, cat: '🍴 Gourmet', res: 'Expendio Tradición', url: 'https://menuoaxaca.com/tradicion', n: 'Aguachile de Tasajo', p: 195, img: 'https://media-cdn.tripadvisor.com/media/photo-m/1280/19/51/17/fe/aguachile-de-tasajo.jpg' },
+    { id: 96, cat: '🌮 Antojos', res: 'Tacos El Primo', url: 'https://menuoaxaca.com/elprimo', n: 'Taco de Suadero con Pápalo', p: 25, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLqFzKWdWIfjJwgftnco4jhVCyd9thPiWohA&s' },
+    { id: 97, cat: '🥘 Tradicional', res: 'La Choza', url: 'https://menuoaxaca.com/choza', n: 'Conejo en Amarillo', p: 230, img: 'https://live.staticflickr.com/6048/6302101059_65ba923ac9_b.jpg' },
+    { id: 98, cat: '🍹 Bebidas', res: 'Mezcalería Archivo', url: 'https://menuoaxaca.com/archivo', n: 'Mezcal de Tepeztate', p: 190, img: 'https://lh3.googleusercontent.com/gps-cs-s/AHVAweoCaXBaghsc7rwbb_hD61ZifCR3wal5PGfzImd0Rhgyg1ARbcUIlk8GoWKfkI6ctqnxJfjXub5ffcF1woK5Shodz5e46vcUvLUdPekGzh-uYrVobtxoOEcVxOXBvPlOAgZUeDT6aQ=s680-w680-h510' },
+    { id: 99, cat: '🥘 Tradicional', res: 'Restaurante Tani Vao', url: 'https://menuoaxaca.com/tanivao', n: 'Enmoladas de Mole Negro', p: 140, img: 'https://azkatl.com/wp-content/uploads/2024/01/enmoladas-oaxaquenas.jpg' },
+    { id: 100, cat: '🍮 Postres', res: 'Barrio Gourmet', url: 'https://menuoaxaca.com/barriogourmet', n: 'Cheesecake de Guayaba y Mezcal', p: 120, img: 'https://i.blogs.es/cdb216/cheesecake-de-guayaba-2-/840_560.jpg' }
+];
+
+/* Los restaurantes mostrados son únicamente los asociados explícitamente a cada
+   producto en el catálogo. No se inventan alternativas ni se generan slugs. */
+
+    const CART_KEY = 'oax_v11_pro';
+    function readCart() {
+        try {
+            const stored = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+            return Array.isArray(stored) ? stored.filter(x => x && typeof x === 'object' && typeof x.n === 'string' && !/\(DEMO\)/i.test(String(x.res || '')) && Number.isFinite(Number(x.p))) : [];
+        } catch (error) { console.warn('Carrito local inválido; se inicia vacío.', error); return []; }
+    }
+    let cart = readCart();
+    function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function safeURL(value) {
+        try { const url = new URL(String(value || ''), location.origin); return ['http:','https:'].includes(url.protocol) ? url.href : ''; }
+        catch { return ''; }
+    }
+    function money(value) { return new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:2}).format(Number(value)||0); }
+    let currentCat = '✨ Todos';
+
+    function notify(text) {
+        const container = document.getElementById('notification-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = text;
+        container.appendChild(toast);
+        setTimeout(() => toast.classList.add('active'), 50);
+        setTimeout(() => { toast.classList.remove('active'); setTimeout(() => toast.remove(), 500); }, 2500);
+    }
+
+    function openMenu(key) {
+        const data = menus[key];
+        if (!data) return;
+        document.getElementById('modal-title').textContent = data.t;
+        const body = document.getElementById('modal-body');
+        body.replaceChildren();
+        data.i.forEach(item => {
+            const link = document.createElement('a');
+            link.className = 'modal-item'; link.href = safeURL(item.u) || '#';
+            link.target = '_blank'; link.rel = 'noopener noreferrer';
+            const info = document.createElement('div'); info.style.flex = '1';
+            const name = document.createElement('div'); name.style.cssText = 'font-weight:800;font-size:.9rem'; name.textContent = item.n;
+            const desc = document.createElement('div'); desc.style.cssText = 'font-size:.7rem;color:var(--oax-pink)'; desc.textContent = item.s;
+            info.append(name, desc); link.append(info, document.createTextNode('→'));
+            body.appendChild(link);
+        });
+        document.getElementById('menu-overlay').classList.add('active');
+    }
+
+    function closeMenuDirect() { document.getElementById('menu-overlay').classList.remove('active'); }
+    function closeMenu(e) { if(e.target.id === 'menu-overlay') closeMenuDirect(); }
+
+    function renderCats() {
+        // Iconos explícitos de Font Awesome para cada categoría.
+        // El valor conserva el nombre interno usado para filtrar los platillos.
+        const cats = [
+            { value: '✨ Todos', label: 'Todos', icon: 'fa-layer-group' },
+            { value: '🍴 Gourmet', label: 'Gourmet', icon: 'fa-utensils' },
+            { value: '🥘 Tradicional', label: 'Tradicional', icon: 'fa-fire-burner' },
+            { value: '🌮 Antojos', label: 'Antojos', icon: 'fa-pepper-hot' },
+            { value: '🥃 Mezcal', label: 'Mezcal', icon: 'fa-wine-glass' },
+            { value: '🍮 Postres', label: 'Postres', icon: 'fa-cake-candles' },
+            { value: '🍹 Bebidas', label: 'Bebidas', icon: 'fa-martini-glass-citrus' },
+            { value: '🥞 Desayunos', label: 'Desayunos', icon: 'fa-egg' }
+        ];
+        document.getElementById('cat-list').innerHTML = cats.map(cat => `
+            <button type="button" class="cat-pill ${cat.value === currentCat ? 'active' : ''}"
+                onclick="setCat('${cat.value}')" aria-label="${cat.label}" title="${cat.label}">
+                <i class="fa-solid ${cat.icon} cat-icon" aria-hidden="true"></i>
+                <span>${cat.label}</span>
+            </button>
+        `).join('');
+    }
+
+    function setCat(c) { currentCat = c; renderCats(); renderProducts(); notify(`Filtrando: ${c}`); }
+function renderProducts(customItems = null) {
+    const grid = document.getElementById('product-grid');
+    const items = customItems ?? (currentCat === '✨ Todos' ? db : db.filter(p => p.cat === currentCat));
+    if (!items.length) { grid.innerHTML = '<div class="empty-state">No se encontraron platillos con esos criterios.</div>'; return; }
+    grid.innerHTML = items.map((p, i) => {
+        const options = Array.isArray(p.restaurantes) && p.restaurantes.length ? p.restaurantes : [{res:p.res,url:p.url}];
+        const initial = options[0];
+        const validImg = safeURL(p.img);
+        return `
+          <article class="card" tabindex="0" aria-label="Ver detalles de ${escapeHTML(p.n)}" onclick="openProductDetail(${Number(p.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail(${Number(p.id)})}" style="animation-delay:${Math.min(i,8)*35}ms" data-product-id="${Number(p.id)}">
+            <div class="img-wrap"><img src="${validImg}" class="card-img" alt="${escapeHTML(`${p.n} en ${initial.res}`)}" loading="lazy" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23222222%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 fill=%22white%22 text-anchor=%22middle%22 font-size=%2224%22%3EImagen no disponible%3C/text%3E%3C/svg%3E'"></div>
+            <div class="card-body">
+              <span class="res-link"><i class="fa-solid fa-location-dot ui-icon" aria-hidden="true"></i>${escapeHTML(initial.res)}</span>
+              <div class="product-name" style="font-weight:800;margin-bottom:15px;min-height:40px">${escapeHTML(p.n)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-weight:900;color:var(--oax-pink)">${money(p.p)}</span><button type="button" class="btn-add" onclick="event.stopPropagation();add(${Number(p.id)},0)">AÑADIR</button></div>
+              <small style="display:block;margin-top:10px;opacity:.55">Toca para ver ficha y restaurantes</small>
+            </div>
+          </article>`;
+    }).join('');
+}
+
+// La ficha mantiene el menú estático: el carrusel solo avanza por acción del usuario.
+let activeDetailProductId = null;
+let activeRestaurantIndex = 0;
+
+function openProductDetail(id) {
+    const product = db.find(item => item.id === Number(id));
+    if (!product) return;
+    activeDetailProductId = product.id;
+    activeRestaurantIndex = 0;
+    renderProductDetail();
+    document.getElementById('product-detail-overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function renderProductDetail() {
+    const p = db.find(item => item.id === activeDetailProductId);
+    if (!p) return;
+    const options = Array.isArray(p.restaurantes) && p.restaurantes.length ? p.restaurantes : [{res:p.res,url:p.url}];
+    activeRestaurantIndex = Math.max(0, Math.min(activeRestaurantIndex, options.length - 1));
+    const restaurant = options[activeRestaurantIndex];
+    const description = p.descripcion || `${p.n}: una opción de la categoría ${String(p.cat).replace(/^\S+\s*/, '')}. Consulta con el restaurante ingredientes y disponibilidad.`;
+    const img = safeURL(p.img);
+    const restaurantURL = safeURL(restaurant.url);
+    document.getElementById('product-detail-content').innerHTML = `
+      <img class="detail-hero" src="${img}" alt="${escapeHTML(p.n)}" onerror="this.style.display='none'">
+      <div class="detail-kicker category-heading">
+  <span class="category-icon" aria-hidden="true">${escapeHTML(String(p.cat).match(/^\S+/)?.[0] || '')}</span>
+  <span>${escapeHTML(String(p.cat).replace(/^\S+\s*/, ''))}</span>
+</div>
+      <h2 id="detail-name" style="font-size:1.65rem;line-height:1.15;padding-right:35px">${escapeHTML(p.n)}</h2>
+      <div style="font-size:1.5rem;font-weight:900;color:var(--oax-pink);margin-top:10px">${money(p.p)}</div>
+      <p class="detail-description">${escapeHTML(description)}</p>
+      <div class="detail-kicker">RESTAURANTES ASOCIADOS A ESTE PLATILLO</div>
+      <div class="restaurant-slider">
+        <button class="slider-arrow" onclick="changeRestaurantSlide(-1)" aria-label="Restaurante anterior" ${options.length<2?'disabled':''}>‹</button>
+        <div class="restaurant-slide-card" aria-live="polite">
+          <div style="font-size:.58rem;letter-spacing:1px;opacity:.6;margin-bottom:10px">OPCIÓN ${activeRestaurantIndex+1} DE ${options.length}</div>
+          <div style="font-size:1.1rem;font-weight:900;margin-bottom:8px">${escapeHTML(restaurant.res)}</div>
+          ${restaurantURL ? `<a href="${restaurantURL}" target="_blank" rel="noopener noreferrer">Ver restaurante ↗</a>` : '<span>Enlace no disponible</span>'}
+        </div>
+        <button class="slider-arrow" onclick="changeRestaurantSlide(1)" aria-label="Restaurante siguiente" ${options.length<2?'disabled':''}>›</button>
+      </div>
+      <div class="slider-dots">${options.map((_,i)=>`<button class="slider-dot ${i===activeRestaurantIndex?'active':''}" onclick="goToRestaurantSlide(${i})" aria-label="Ver restaurante ${i+1}"></button>`).join('')}</div>
+      <button class="detail-add" onclick="add(${Number(p.id)}, ${activeRestaurantIndex}); closeProductDetailDirect();">AGREGAR DE ${escapeHTML(restaurant.res.toUpperCase())} · ${money(p.p)}</button>
+    `;
+}
+
+function changeRestaurantSlide(direction) {
+    const p = db.find(item => item.id === activeDetailProductId);
+    if (!p) return;
+    const options = p.restaurantes && p.restaurantes.length ? p.restaurantes : [{res:p.res,url:p.url}];
+    activeRestaurantIndex = (activeRestaurantIndex + direction + options.length) % options.length;
+    renderProductDetail();
+}
+
+function goToRestaurantSlide(index) {
+    activeRestaurantIndex = Number(index) || 0;
+    renderProductDetail();
+}
+
+function closeProductDetail(event) {
+    if (event.target.id === 'product-detail-overlay') closeProductDetailDirect();
+}
+function closeProductDetailDirect() {
+    document.getElementById('product-detail-overlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function add(id, restaurantIndex = 0) {
+    const p = db.find(x => x.id === id);
+    if (!p) return;
+
+    const options = p.restaurantes && p.restaurantes.length ? p.restaurantes : [{ res: p.res, url: p.url }];
+    const selectedRestaurant = options[restaurantIndex] || options[0];
+    cart.push({ ...p, res: selectedRestaurant.res, url: selectedRestaurant.url, cid: Date.now() });
+    save();
+    notify(`✅ ${p.n} añadido de ${selectedRestaurant.res}`);
+}
+
+    function addSpecial() {
+        const val = document.getElementById('special-in').value.trim().slice(0,180);
+        if(val) {
+            cart.push({ n: "💎 " + val, p: 0, res: "ENCARGO", cid: Date.now() });
+            document.getElementById('special-in').value = "";
+            save();
+            notify("Encargo especial guardado");
+            toggleCart();
+        }
+    }
+
+    function save() { 
+        try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (error) { notify('No se pudo guardar el carrito en este dispositivo'); console.error(error); } 
+        updateUI(); 
+        renderCart(); 
+    }
+
+    function updateUI() {
+        const subtotal = cart.reduce((sum, item) => sum + (Number.isFinite(Number(item.p)) ? Number(item.p) : 0), 0);
+        const hasQuote = cart.some(item => item.p === 0 || item.p === 'Cotizando');
+        const ship = Number(document.getElementById('ship-zone')?.value || 0);
+        document.getElementById('c-count').textContent = String(cart.length);
+        document.getElementById('c-total').textContent = money(subtotal);
+        const totalDisplay = document.getElementById('final-total');
+        if (totalDisplay) totalDisplay.textContent = cart.length ? (hasQuote ? `${money(subtotal + ship)} + encargo por cotizar` : money(subtotal + ship)) : money(0);
+    }
+
+
+  
+   function renderCart() {
+        const container = document.getElementById('cart-items');
+        container.replaceChildren();
+        if (!cart.length) { const empty=document.createElement('p'); empty.className='empty-state'; empty.textContent='Tu carrito está vacío.'; container.appendChild(empty); return; }
+        cart.forEach((item, index) => {
+            const row=document.createElement('div'); row.style.cssText='display:flex;justify-content:space-between;gap:12px;margin-bottom:15px;border-bottom:1px solid var(--border);padding-bottom:10px';
+            const info=document.createElement('div');
+            const restaurant=document.createElement('small'); restaurant.style.cssText='color:var(--oax-pink);font-family:Syncopate;font-size:.5rem'; restaurant.textContent=String(item.res || 'Restaurante');
+            const name=document.createElement('div'); name.style.cssText='font-size:.9rem;font-weight:600;overflow-wrap:anywhere'; name.textContent=String(item.n || 'Producto');
+            info.append(restaurant,name);
+            const actions=document.createElement('div'); actions.style.cssText='display:flex;align-items:center;gap:12px;flex-shrink:0';
+            const price=document.createElement('b'); price.style.fontSize='.9rem'; price.textContent=(item.p===0 || item.p==='Cotizando')?'Cotizando':money(item.p);
+            const removeButton=document.createElement('button'); removeButton.type='button'; removeButton.textContent='×'; removeButton.setAttribute('aria-label',`Quitar ${item.n}`); removeButton.style.cssText='color:var(--oax-pink);background:none;border:0;cursor:pointer;font-size:1.5rem'; removeButton.addEventListener('click',()=>remove(index));
+            actions.append(price,removeButton); row.append(info,actions); container.appendChild(row);
+        });
+    }
+
+
+    function remove(i) { cart.splice(i, 1); save(); notify("Item removido"); }
+    function toggleCart() { document.getElementById('cart-panel').classList.toggle('active'); }
+
+    function sendWA() {
+        if (!cart.length) return notify('Carrito vacío');
+        const address = document.getElementById('delivery-address').value.trim();
+        if (!address) { document.getElementById('delivery-address').focus(); return notify('Escribe la dirección de entrega'); }
+        const zone = document.getElementById('ship-zone');
+        const subtotal = cart.reduce((sum,item)=>sum+(Number(item.p)||0),0);
+        const hasQuote = cart.some(item=>item.p===0 || item.p==='Cotizando');
+        const shipping = Number(zone.value || 0);
+        let msg = '*SOLICITUD DE PEDIDO · MENUOAXACA*\n\n';
+        cart.forEach(item => { msg += `• ${item.n} — ${item.res}: ${item.p===0 || item.p==='Cotizando'?'Por cotizar':money(item.p)}\n`; });
+        msg += `\nSubtotal: ${money(subtotal)}\nEnvío: ${money(shipping)}\nTotal estimado: ${money(subtotal+shipping)}${hasQuote?' + encargo pendiente de cotización':''}`;
+        msg += `\n\nZona: ${zone.options[zone.selectedIndex].text}\nDirección: ${address}`;
+        msg += '\n\n*Solicitud sujeta a confirmación de disponibilidad y precio.*';
+        const phone = '529511989407'; // Confirma que este sea el WhatsApp operativo del negocio.
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+
+    renderCats(); renderProducts(); updateUI(); renderCart();
+  function toggleSearchModal() {
+    const modal = document.getElementById('search-modal');
+    if (modal.style.display === 'flex') {
+        modal.style.display = 'none';
+    } else {
+        modal.style.display = 'flex';
+        // Pone el foco automáticamente en el buscador al abrir
+        setTimeout(() => document.getElementById('main-search').focus(), 100);
+    }
+}
+
+function normalizeSearch(value) { return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+function searchProducts() {
+    const query = normalizeSearch(document.getElementById('main-search').value);
+    const countDisplay = document.getElementById('search-results-count');
+    if (!query) { renderProducts(); countDisplay.textContent=''; return; }
+    const filtered = db.filter(p => [p.n,p.res,p.cat].some(value => normalizeSearch(value).includes(query)));
+    renderProducts(filtered);
+    countDisplay.textContent = `${filtered.length} RESULTADOS ENCONTRADOS`;
+}
+
+</script>
+ 
+<!--End of Tawk.to Script-->
+  <button type="button" id="search-trigger" aria-label="Buscar platillos" title="Buscar" onclick="toggleSearchModal()" style="position: fixed; bottom: 85px; right: 20px; width: 60px; height: 60px; background: var(--oax-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.3); cursor: pointer; z-index: 1000; transition: 0.3s;">
+    <i class="fa-solid fa-magnifying-glass search-trigger-icon" aria-hidden="true"></i>
+</button>
+
+<div id="search-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px;">
+    <div style="background: var(--card); width: 100%; max-width: 500px; padding: 30px; border-radius: 25px; position: relative; border: 1px solid var(--border);">
+        <span onclick="toggleSearchModal()" style="position: absolute; top: 15px; right: 20px; font-size: 2rem; color: var(--oax-pink); cursor: pointer;">&times;</span>
+        
+        <h2 style="font-family: 'Syncopate'; font-size: 1.2rem; margin-bottom: 20px; color: var(--text);">BUSCAR ANTOJO</h2>
+        
+        <input type="text" id="main-search" oninput="searchProducts()" onkeydown="if(event.key==='Enter')toggleSearchModal()" placeholder="Ej. Tlayuda, mercados, mezcal..." 
+            style="width: 100%; padding: 15px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: 'Outfit'; font-size: 1.1rem; outline: none;">
+            
+        <div id="search-results-count" style="margin-top: 15px; font-size: 0.8rem; color: var(--oax-pink); font-family: 'Syncopate';"></div>
+    </div>
+</div>
+</body>
+</html>
